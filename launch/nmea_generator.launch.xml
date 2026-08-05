@@ -1,10 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <launch>
-  <arg name="nav_sat_fix_topic"/>
-  <arg name="nmea_topic"/>
+  <!--arg name="nav_sat_fix_topic"/-->
+  <!--arg name="nmea_topic"/-->
+  <arg name="navsatfix_topic_name" default="/sensing/imu/xsens/gnss" />
+  <arg name="oriented_imu_topic_name" default="/sensing/imu/oriented/imu" />
+  <arg name="nmea_topic" default="ntrip_client/nmea"/>
 
   <node pkg="nmea_generator" exec="nmea_generator" name="nmea_generator" output="screen">
-    <remap from="nav_sat_fix_topic" to="$(var nav_sat_fix_topic)"/>
+    <remap from="nav_sat_fix_topic" to="$(var navsatfix_topic_name)"/>
     <remap from="nmea_topic" to="$(var nmea_topic)"/>
   </node>
 </launch>
