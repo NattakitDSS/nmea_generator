@@ -26,10 +26,14 @@ target_include_directories(nmealib
   PUBLIC extern/nmealib/include
 )
 
-# ignore warnings from nmealib
-get_target_property(nmealib_compile_options nmealib COMPILE_OPTIONS)
-list(REMOVE_ITEM nmealib_compile_options "-Werror")
-set_property(TARGET nmealib PROPERTY COMPILE_OPTIONS ${nmealib_compile_options})
+# Ignore warnings from legacy nmealib
+target_compile_options(nmealib PRIVATE
+  -Wno-error
+  -Wno-implicit-fallthrough
+  -Wno-unused-parameter
+  -Wno-unused-but-set-variable
+  -Wno-pedantic
+)
 
 target_link_libraries(nmea_generator_node nmealib)
 
